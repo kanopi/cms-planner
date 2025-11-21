@@ -1,0 +1,19 @@
+# Zensical configuration for CMS Planner documentation
+
+[project]
+site_name = "CMS Planner"
+site_url = "https://kanopi.github.io/cms-planner/"
+site_description = "AI-powered project planning for web development. Generate comprehensive Functional Requirements Documents (FRDs) with story point estimates and Teamwork-ready CSV backlogs."
+site_author = "Kanopi Studios"
+
+[nav]
+"Home" = "docs/index.md"
+"Installation" = "docs/installation.md"
+"Quick Start" = "docs/quick-start.md"
+"Commands" = "docs/commands/overview.md"
+"Functional Requirements" = "docs/commands/functional-requirements.md"
+"Recipe Projects" = "docs/recipe-projects.md"
+"Story Points" = "docs/story-points.md"
+"Teamwork Import" = "docs/teamwork-import.md"
+"Contributing" = "docs/contributing.md"
+"Changelog" = "docs/changelog.md"
