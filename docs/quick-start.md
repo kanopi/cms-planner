@@ -127,33 +127,114 @@ I need to build a healthcare website for a hospital system.
 ### Inline Answers
 
 ```
-Building a custom WordPress theme for a marketing agency.
+Building a custom WordPress block theme for a marketing agency.
 
-**Platform**: WordPress 6.4+ with block editor
+**Platform**: WordPress 6.8+ with Full Site Editing (FSE)
+**Theme**: Block theme with theme.json v3
 **Features**:
-- Custom block patterns
-- Dynamic homepage builder
-- Portfolio showcase
-- Blog with custom post types
-- Contact forms
-- SEO optimization
+- Homepage hero pattern (Cover + Heading + Button)
+- Feature grid pattern (Columns + Images)
+- Team member directory (ACF block with repeating fields)
+- Portfolio showcase (Query Loop + custom post type)
+- Blog with custom categories
+- Contact form (Gravity Forms)
+- Performance optimization (Core Web Vitals < 2.5s LCP)
 
-**Team**: 2 developers, part-time (15 points/sprint)
+**Team**: 2 developers, part-time (~15 points/sprint)
 **Timeline**: 3 months
 **Design**: Figma designs provided
+**Performance**: Core Web Vitals targets mandatory (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+**Plugins**: < 15 plugins with documented justifications
 ```
 
 ### Generated Output
 
 **FRD includes**:
-- WordPress-specific technical requirements
-- Theme structure and block patterns
-- Custom post types and taxonomies
-- ACF or Gutenberg block specifications
-- Performance requirements (Core Web Vitals)
-- Browser compatibility matrix
-- Implementation phases
-- Story point estimates
+
+**Block/Pattern Inventory Analysis:**
+```markdown
+| Component | Core Blocks | Pattern | ACF | Custom | Justification | Points |
+|-----------|-------------|---------|-----|--------|---------------|--------|
+| Hero      | ✓           | ✓       | -   | -      | Core sufficient| 2      |
+| Features  | ✓           | ✓       | -   | -      | Core sufficient| 2      |
+| Team      | -           | -       | ✓   | -      | Repeating fields| 5     |
+| Portfolio | Query Loop  | ✓       | -   | -      | Core + CPT     | 3      |
+```
+
+**theme.json Configuration:**
+```markdown
+- Colors: 6 colors (primary, secondary, accent, dark, light, white)
+- Typography: 2 font families (sans, heading), 5 sizes (small-xlarge)
+- Spacing: 8 presets (0.5rem - 4rem)
+- Layout: contentSize 720px, wideSize 1200px
+Story Points: 5 points (12-16 hours)
+```
+
+**Plugin Ecosystem:**
+```markdown
+1. WP Rocket ($59/year) - Performance (caching, critical CSS, lazy load)
+2. Imagify ($10/month) - Image optimization (WebP, compression)
+3. Yoast SEO (Free) - SEO (meta tags, schema markup)
+4. Wordfence (Free) - Security (firewall, malware scanner)
+5. Gravity Forms ($59/year) - Contact form
+6. ACF PRO ($49/year) - Team member block
+7. UpdraftPlus (Free) - Backups
+
+Total: 7 plugins, $177/year + $120/year = $297/year
+```
+
+**Performance Budget:**
+```markdown
+- LCP: < 2.5s (3G), < 1.5s (4G)
+- INP: < 200ms
+- CLS: < 0.1
+- Assets: JS < 300KB, CSS < 100KB
+- Images: WebP, < 200KB each, lazy loaded
+Story Points: 8 points (24-32 hours) for optimization
+```
+
+**Implementation Phases:**
+- Phase 1: Theme Foundation (13 points)
+  - theme.json configuration: 5 points
+  - Basic templates: 3 points
+  - Header/footer parts: 2 points
+  - Style setup: 3 points
+
+- Phase 2: Block Patterns (12 points)
+  - Hero pattern: 2 points
+  - Feature grid: 2 points
+  - Portfolio grid: 3 points
+  - Team directory (ACF): 5 points
+
+- Phase 3: Performance & Launch (13 points)
+  - Core Web Vitals optimization: 8 points
+  - Plugin setup: 3 points
+  - Testing & QA: 2 points
+
+**Total: 38 points** (~76 hours, ~5 sprints at 15 points/sprint = 12-13 weeks for part-time team)
+
+**CSV Backlog with Estimated Hours:**
+```csv
+Tasklist,Task,Priority,Estimated time,Tags
+"Phase 1","[EPIC] Theme Foundation [13 points]",high,"3-4 days","SP-13,Phase-1"
+"Phase 1","- [TASK] theme.json configuration [5 points]",high,"2 days","SP-5,Phase-1"
+"Phase 1","- [TASK] Basic templates [3 points]",medium,"1 day","SP-3,Phase-1"
+"Phase 2","[EPIC] Block Patterns [12 points]",high,"3-4 days","SP-12,Phase-2"
+"Phase 2","- [PATTERN] Hero section [2 points]",high,"4h","SP-2,Phase-2"
+"Phase 2","- [ACF] Team directory [5 points]",high,"2 days","SP-5,Phase-2"
+```
+
+**Risk Assessment:**
+- Performance degradation risk (High) - Mitigation: Lighthouse audits every sprint
+- Custom block scope creep (Medium) - Mitigation: Pattern-first framework enforced
+- Editor training gap (Medium) - Mitigation: Pattern library with screenshots
+
+**Success Criteria:**
+- ✅ Core Web Vitals pass (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+- ✅ Lighthouse Performance > 90 (desktop), > 70 (mobile)
+- ✅ Theme Check plugin passes with zero errors
+- ✅ WCAG 2.1 Level AA compliant
+- ✅ Plugin count ≤ 15 with documented justifications
 
 ## Pro Tips
 
@@ -272,8 +353,9 @@ See [Teamwork CSV Import Guide](teamwork-import.md) for details.
 
 ## Next Steps
 
-- [Recipe Projects Guide](recipe-projects.md) - Drupal recipe support
-- [Story Point Estimation](story-points.md) - Detailed estimation guide
+- [Recipe Projects Guide](recipe-projects.md) - Drupal recipe-based architecture
+- [WordPress Block Themes Guide](wordpress-block-themes.md) - WordPress 6.8+ FSE, block vs pattern decisions, Core Web Vitals
+- [Story Point Estimation](story-points.md) - Detailed estimation guide with hour conversions
 - [Teamwork Import](teamwork-import.md) - CSV import instructions
 - [Command Reference](commands/overview.md) - Full command documentation
 

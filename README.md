@@ -7,10 +7,11 @@ AI-powered project planning for web development. Generate comprehensive Function
 CMS Planner is a Claude Code plugin that transforms project ideas into detailed, actionable Functional Requirements Documents. Perfect for Drupal, WordPress, and recipe-based architectures, it helps you plan projects with:
 
 - **Comprehensive FRDs** - Executive summaries, technical requirements, functional specs, and implementation plans
-- **Story Point Estimation** - Fibonacci-based estimates with time projections
-- **Teamwork Integration** - CSV exports ready for direct import into Teamwork
+- **Story Point Estimation** - Fibonacci-based estimates with hour conversions for budgeting
+- **Teamwork Integration** - CSV exports with estimated hours ready for direct import
 - **Recipe-Based Architecture Support** - Special handling for Drupal recipes with shared field storage
-- **Risk Assessment** - Technical and project risk identification with mitigation strategies
+- **WordPress Block Theme Expertise** - Block/pattern inventory, theme.json specifications, Core Web Vitals performance budgets
+- **Risk Assessment** - Platform-specific technical and project risk identification with mitigation strategies
 - **Success Criteria** - Clear functional, technical, and business success metrics
 
 ## Features
@@ -149,14 +150,26 @@ Full documentation available at: https://kanopi.github.io/cms-planner/
 - [Quick Start](https://kanopi.github.io/cms-planner/quick-start/)
 - [Command Reference](https://kanopi.github.io/cms-planner/commands/overview/)
 - [Recipe-Based Projects](https://kanopi.github.io/cms-planner/recipe-projects/)
+- [WordPress Block Themes](https://kanopi.github.io/cms-planner/wordpress-block-themes/)
+- [Story Point Estimation](https://kanopi.github.io/cms-planner/story-points/)
 
 ## Use Cases
 
-### Drupal Site Templates
-Generate FRDs for recipe-based site templates with shared field storage, installation dependencies, and demo content.
+### Drupal Recipe-Based Site Templates
+Generate FRDs for recipe-based site templates with:
+- Shared field storage documentation
+- Recipe installation order and dependencies
+- Demo content integration patterns
+- Field reuse mapping across content types
 
-### WordPress Themes & Plugins
-Plan theme development, plugin features, and integration requirements.
+### WordPress Block Theme Projects
+Plan block theme development with specialized deliverables:
+- **Block/Pattern Inventory** - Decision matrix for core blocks vs patterns vs ACF vs custom Gutenberg blocks
+- **theme.json Specifications** - Complete v3 configuration (colors, typography, spacing, layout)
+- **Performance Budget** - Core Web Vitals targets (LCP < 2.5s, INP < 200ms, CLS < 0.1)
+- **Plugin Justification** - Documented rationale for each plugin (target < 15 plugins)
+- **Pattern-First Framework** - Enforce cost-effective development approach (patterns 3-10x faster than custom blocks)
+- **Hour Estimates** - Story points converted to hours for stakeholder budgeting
 
 ### Client Projects
 Create comprehensive project documentation for stakeholder review and team implementation.
