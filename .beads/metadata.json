@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "server",
+  "dolt_database": "cms_planner",
+  "project_id": "1d271198-1fc1-4f65-b334-bc411727c2b1"
+}

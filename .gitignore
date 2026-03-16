@@ -52,3 +52,7 @@ yarn-error.log
 
 # Generated files
 *.generated.*
+
+# Dolt database files (added by bd init)
+.dolt/
+*.db
