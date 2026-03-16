@@ -104,6 +104,198 @@ For Drupal recipes and similar architectures, estimate separately:
    - Export with Default Content
    - Verify import works
 
+### WordPress Block Theme Projects
+
+For WordPress 6.8+ block themes with Full Site Editing, estimation depends heavily on the **block vs pattern vs ACF vs custom block decision**. This choice can impact development time by 3-10x.
+
+#### Story Points to Hours Conversion
+
+While story points are relative measures, stakeholders often need hour estimates for budgeting. Use these conversion guidelines for WordPress projects:
+
+| Story Points | Time Estimate | Typical Use Cases |
+|--------------|---------------|-------------------|
+| **1 point** | **2 hours** | Simple pattern with 3-5 core blocks, basic config changes |
+| **2 points** | **4 hours** | Small pattern (6-10 blocks), simple ACF block, plugin setup |
+| **3 points** | **6-8 hours (1 day)** | Complex pattern, theme.json setup, basic ACF block with logic |
+| **5 points** | **12-16 hours (2 days)** | Multi-section patterns, complete theme.json, ACF block with repeaters |
+| **8 points** | **24-32 hours (3-4 days)** | Major features, custom static Gutenberg block, performance optimization |
+| **13 points** | **40-80 hours (1-2 weeks)** | Epics, dynamic Gutenberg block with REST API, complex integrations |
+| **21 points** | **80-120 hours (2-3 weeks)** | Large epics, complex block libraries, advanced features |
+| **34+ points** | **Must decompose** | Break into smaller epics (13 points or less per epic) |
+
+**Important**: These are **estimates for planning**, not guarantees. Actual time varies by developer experience, complexity, and unknowns.
+
+#### Block Theme Foundation (5-8 points, 20-32 hours)
+
+**theme.json v3 Configuration:**
+- **Basic** (colors, typography, spacing): **3 points** (6-8 hours)
+  - 6-8 colors
+  - 2 font families, 5-7 font sizes
+  - 8-10 spacing presets
+  - Basic layout settings
+
+- **Complete** (+ element styles, custom settings): **5 points** (12-16 hours)
+  - Everything in Basic
+  - Element styles (links, headings, buttons)
+  - Border radius, shadows, gradients
+  - Block-specific style overrides
+
+- **Advanced** (+ style variations, complex presets): **8 points** (24-32 hours)
+  - Everything in Complete
+  - Multiple style variations (light/dark themes)
+  - Complex block-specific settings
+  - Custom template configurations
+
+**Basic Templates:**
+- index, single, page, 404 templates: **2-3 points** (8-12 hours)
+- Header/footer template parts: **1-2 points** (4-8 hours)
+
+#### Block Pattern Creation (1-5 points per pattern)
+
+Patterns are **reusable combinations of core blocks** - the most efficient approach for most layouts.
+
+| Pattern Complexity | Story Points | Time | Typical Examples |
+|-------------------|--------------|------|------------------|
+| **Simple** (3-5 blocks) | **1-2 points** | **2-4 hours** | Hero with Cover + Heading + Button; CTA with Group + Paragraph + Button |
+| **Moderate** (6-10 blocks) | **2-3 points** | **4-8 hours** | Feature grid with Columns + Images + Headings + Paragraphs; Multi-section landing page |
+| **Complex** (10+ blocks) | **3-5 points** | **8-20 hours (1-2 days)** | Full page layouts; Nested groups with advanced styling; Multi-level navigation |
+
+**Estimation Factors:**
+- Number of blocks (each block = ~15-30 minutes)
+- Nesting depth (nested groups add complexity)
+- Custom styling (beyond theme.json)
+- Responsive behavior (mobile/tablet/desktop variations)
+
+#### ACF Block Development (2-5 points)
+
+ACF blocks use **PHP templates + custom fields** - faster than custom Gutenberg blocks for field-heavy components.
+
+| ACF Block Complexity | Story Points | Time | Typical Examples |
+|---------------------|--------------|------|------------------|
+| **Simple** (basic fields, PHP template) | **2-3 points** | **4-8 hours** | Team member (name, title, bio, photo); Location card (address, phone, hours) |
+| **Complex** (repeaters, conditional logic, relationships) | **3-5 points** | **12-20 hours (1-2 days)** | Service listing with repeating features; Product showcase with conditional pricing |
+
+**Requirements:**
+- ACF PRO license ($49-249/year)
+- PHP templating knowledge
+- Field configuration time
+
+**Estimation Factors:**
+- Number of fields (each field = ~15-30 minutes)
+- Repeater fields (add 1-2 hours per repeater)
+- Conditional logic (add 1-2 hours per condition set)
+- Relationship/post object fields (add 2-4 hours)
+
+#### Custom Gutenberg Block Development (3-21 points)
+
+Custom blocks are **React-based** - reserve for truly interactive features. Most expensive option.
+
+| Block Type | Story Points | Time | When to Use |
+|-----------|--------------|------|-------------|
+| **Simple Static Block** | **3-5 points** | **12-20 hours (1-2 days)** | No backend logic, basic UI, could consider ACF instead |
+| **Block with InnerBlocks** | **8-13 points** | **32-80 hours (3-5 days to 1-2 weeks)** | Container blocks, nested content patterns, strict block validation |
+| **Dynamic Block with REST API** | **13-21 points** | **80-120 hours (1-3 weeks)** | Interactive UI with state management, REST API integration, complex data fetching |
+
+**Requirements:**
+- React knowledge
+- WordPress block editor API
+- Build tooling (@wordpress/scripts, webpack, npm)
+- Testing (Jest, React Testing Library)
+
+**Estimation Factors:**
+- Block attributes (each attribute = ~30-60 minutes)
+- InspectorControls (sidebar settings = +2-4 hours)
+- InnerBlocks configuration (each level = +4-8 hours)
+- Backend PHP rendering (add 2-4 hours)
+- REST API endpoints (each endpoint = +4-8 hours)
+- State management complexity (add 4-8 hours)
+
+#### Performance Optimization (5-13 points)
+
+Core Web Vitals are **mandatory** for WordPress projects (Google Search ranking factor since 2021).
+
+| Optimization Level | Story Points | Time | What's Included |
+|-------------------|--------------|------|-----------------|
+| **Initial Setup** | **5-8 points** | **20-32 hours (3-4 days)** | Caching plugin, image optimization, lazy loading, critical CSS, font optimization, Core Web Vitals baseline |
+| **Ongoing Monitoring** | **2 points/sprint** | **4-8 hours** | Lighthouse audits, Core Web Vitals tracking, performance gate enforcement, issue remediation |
+
+**Core Web Vitals Targets:**
+- **LCP** (Largest Contentful Paint): < 2.5 seconds
+- **INP** (Interaction to Next Paint): < 200ms
+- **CLS** (Cumulative Layout Shift): < 0.1
+
+**Estimation Factors:**
+- Current performance baseline
+- Asset size (JS/CSS/images)
+- Number of plugins
+- Hosting quality
+
+#### Plugin Setup and Configuration
+
+| Plugin Complexity | Story Points | Time | Examples |
+|------------------|--------------|------|----------|
+| **Simple** (install, activate, basic config) | **1 point** | **2 hours** | WP Rocket, Yoast SEO, Wordfence, Imagify |
+| **Complex** (extensive config, testing, integration) | **2-3 points** | **4-8 hours** | Gravity Forms with conditional logic, ACF PRO with custom field groups |
+| **E-commerce** (WooCommerce + payment gateway) | **8-13 points** | **24-80 hours (3-5 days to 1-2 weeks)** | Full store setup, payment processing, shipping, taxes |
+
+**Plugin Budget**: Recommend < 15 plugins total for performance (< 20 maximum with strong justifications).
+
+#### Hour Calculation for CSV Export
+
+When the csv-exporter skill generates the Teamwork backlog CSV, the **"Estimated time"** column is populated using these conversions:
+
+**Format Guidelines:**
+- **1-2 points**: Use exact hours (e.g., "2h", "4h")
+- **3-5 points**: Use hour ranges or days (e.g., "6-8h", "1 day", "12-16h", "2 days")
+- **8+ points**: Use day ranges or weeks (e.g., "3-4 days", "1-2 weeks")
+
+**Examples:**
+```csv
+Tasklist,Task,Tags,Estimated time
+"Phase 1","[EPIC] Theme Foundation [8 points]","SP-8,Phase-1","24-32h"
+"Phase 1","- [TASK] theme.json configuration [3 points]","SP-3,Phase-1","1 day"
+"Phase 1","- [TASK] Basic templates [2 points]","SP-2,Phase-1","4h"
+"Phase 2","[EPIC] Block Patterns [13 points]","SP-13,Phase-2","1-2 weeks"
+"Phase 2","- [PATTERN] Hero section [2 points]","SP-2,Phase-2","4h"
+"Phase 2","- [PATTERN] Feature grid [2 points]","SP-2,Phase-2","4h"
+"Phase 3","[CUSTOM] Pricing calculator [13 points]","SP-13,Phase-3","1-2 weeks"
+```
+
+#### Decision Framework Impact on Estimates
+
+**The Pattern-First Framework:**
+1. **Try Core Blocks First** → 1-3 points (2-8 hours)
+2. **Compose Patterns Second** → 2-5 points (4-20 hours)
+3. **Use ACF Blocks Third** → 2-5 points (4-20 hours) + ACF PRO cost
+4. **Build Custom Blocks Last** → 3-21 points (12-120 hours)
+
+**Cost Multipliers:**
+- Pattern → ACF Block: **2-3x** longer
+- Pattern → Custom Block: **3-10x** longer
+- ACF Block → Custom Block: **2-5x** longer
+
+**Example: Team Member Directory**
+
+| Approach | Story Points | Time | Cost at $100/hr |
+|----------|--------------|------|-----------------|
+| **Pattern** (repeating Group blocks) | 2 points | 4 hours | $400 |
+| **ACF Block** | 3 points | 6-8 hours | $600-800 |
+| **Custom Gutenberg Block** | 8 points | 24-32 hours | $2,400-3,200 |
+
+**Key Insight**: For most UI components (80-90%), patterns or ACF blocks are sufficient. Custom blocks should be < 10-20% of total development.
+
+#### WordPress Estimation Checklist
+
+Before providing estimates, verify:
+
+- [ ] **Decision framework applied** - Core → Pattern → ACF → Custom (in order)
+- [ ] **Justification documented** - Why this approach vs alternatives?
+- [ ] **Performance budget included** - Core Web Vitals optimization (5-8 points)
+- [ ] **Plugin budget considered** - < 15 plugins target, justifications documented
+- [ ] **ACF PRO cost noted** - If using ACF blocks, note $49-249/year license
+- [ ] **Testing included** - Browser testing (2 points), accessibility (3 points), performance (2 points)
+- [ ] **Documentation included** - Pattern library, editor training, developer README
+
 ## Velocity Calculation
 
 Team velocity is the average story points completed per sprint.
